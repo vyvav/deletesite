@@ -1,0 +1,102 @@
+/* Colors and design tokens from Figma */
+:root {
+    /* Base */
+    --color-bg: #C4C4C4;
+    --color-text: #FFFFFF;
+
+    /* Navbar glass */
+    --navbar-bg: rgba(68, 68, 68, 0.35);
+    --navbar-border: #E8E8E8;
+    --navbar-shadow: rgba(0, 0, 0, 0.02);
+    --navbar-highlight: rgba(255, 255, 255, 0.35);
+    --navbar-inner-shadow: rgba(40, 40, 40, 0.25);
+
+    /* Card glass */
+    --card-bg: rgba(255, 255, 255, 0.70);
+    --card-border: #DBDBDB;
+    --card-shadow: rgba(0, 0, 0, 0.25);
+    --card-highlight: rgba(255, 255, 255, 0.80);
+    --card-inner-shadow: rgba(40, 40, 40, 0.20);
+
+    /* Typography */
+    --font-title: 'Italiana', serif;
+    --title-size: 128px;
+    --title-line-height: 155px;
+
+    /* Radius */
+    --radius-pill: 1000px;
+    --radius-card: 34px;
+
+    /* Blur */
+    --blur-navbar: 20px;
+    --blur-card: 24px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: var(--color-bg);
+    display: flex;
+    justify-content: center;
+}
+
+/* Figma frame: 1440 x 2061 */
+.frame {
+    position: relative;
+    width: 1440px;
+    min-height: 2061px;
+    background: var(--color-bg);
+}
+
+/* Glass pill navbar: 1019 x 48 */
+.navbar {
+    position: absolute;
+    top: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1019px;
+    height: 48px;
+    border-radius: var(--radius-pill);
+    background: var(--navbar-bg);
+    backdrop-filter: blur(var(--blur-navbar)) saturate(160%);
+    -webkit-backdrop-filter: blur(var(--blur-navbar)) saturate(160%);
+    box-shadow:
+        0 8px 15px var(--navbar-shadow),
+        0 0 0 0.5px var(--navbar-border),
+        inset 0 1px 0 var(--navbar-highlight),
+        inset 0 -1px 0 var(--navbar-inner-shadow);
+}
+
+/* Title: 128px Italiana, white */
+.title {
+    position: absolute;
+    top: 200px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--color-text);
+    font-family: var(--font-title);
+    font-weight: 400;
+    font-size: var(--title-size);
+    line-height: var(--title-line-height);
+    white-space: nowrap;
+}
+
+/* Glass card: 442 x 147, 64% opacity */
+.card {
+    position: absolute;
+    top: 420px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 442px;
+    height: 147px;
+    border-radius: var(--radius-card);
+    opacity: 0.64;
+    background: var(--card-bg);
+    backdrop-filter: blur(var(--blur-card));
+    -webkit-backdrop-filter: blur(var(--blur-card));
+    box-shadow:
+        0 8px 48px var(--card-shadow),
+        0 0 0 0.5px var(--card-border),
+        inset 0 1px 0 var(--card-highlight),
+        inset 0 -1px 0 var(--card-inner-shadow);
+}
